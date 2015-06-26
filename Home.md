@@ -17,21 +17,21 @@ ROI drawing procedures or ROI finding procedures (to be added later -- at least 
 
 The current plan is to represent both one or many ROIs as a list, where each element of the list is a dictionary with two attributes, one is a list of coordinates included in the ROI, and the other is a list of values (weights). In the case of binary, those values could all be 1, or not specified. So a set of ROIs would look like:
 
-[
-{
-"coordinates": [[10,20], [10,21], ...],
-"values": [0.5, 0.6, ...],
-"bbox" : [10,20,11,21]
-..
-},
-{
-"coordinates": [[10,20], [21,31], ...],
-"values": [1.0, 0.5, ...],
-"bbox" : [10,20,21,31]
-...
-},
-...
-]
+`[`
+`{`
+`"coordinates": [[10,20], [10,21], ...],`
+`"values": [0.5, 0.6, ...],`
+`"bbox" : [10,20,11,21]`
+`..`
+`},`
+`{`
+`"coordinates": [[10,20], [21,31], ...],`
+`"values": [1.0, 0.5, ...],`
+`"bbox" : [10,20,21,31]`
+`...`
+`},`
+`...`
+`]`
 
 ###Thunder Format for Binary Registered Files
 
@@ -45,15 +45,17 @@ Each binary file contains a vector of uint16 numbers of length corresponding to 
 
 Additionally inside “registered_im” should be a specification file (could be a json file) with:
 
+'''
 {
 “dims”: [512,512,4],
 “dtype”: “uint16"
 }
+'''
 
 It would be great to have an option to save out the motion registered data in this format. Probably also good to save out the x,y shifts in a separate format (in the case of global cross corr), and have the opportunity to either save or not save the raw unaligned data too. If not saving out the unaligned data it would be good to have padded the images to make sure that with the values of the shifts one can recover the raw data. It would also be nice to be able to save out the raw data in this format instead of as tiff stacks too. This will make integration with Thunder’s streaming system easiest.
 
 '''
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 im_stack; % these are images basically as you get them from one of the raw scanimage tiff stacks after load_image
 
 num_planes = 4;
