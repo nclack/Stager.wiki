@@ -17,21 +17,22 @@ ROI drawing procedures or ROI finding procedures (to be added later -- at least 
 
 The current plan is to represent both one or many ROIs as a list, where each element of the list is a dictionary with two attributes, one is a list of coordinates included in the ROI, and the other is a list of values (weights). In the case of binary, those values could all be 1, or not specified. So a set of ROIs would look like:
 
-`[`
-`{`
-`"coordinates": [[10,20], [10,21], ...],`
-`"values": [0.5, 0.6, ...],`
-`"bbox" : [10,20,11,21]`
-`..`
-`},`
-`{`
-`"coordinates": [[10,20], [21,31], ...],`
-`"values": [1.0, 0.5, ...],`
-`"bbox" : [10,20,21,31]`
-`...`
-`},`
-`...`
-`]`
+    [
+    {
+    "coordinates": [[10,20], [10,21], ...],
+    "values": [0.5, 0.6, ...],
+    "bbox" : [10,20,11,21]
+    ..
+    },
+    {
+    "coordinates": [[10,20], [21,31], ...],
+    "values": [1.0, 0.5, ...],
+    "bbox" : [10,20,21,31]
+    ... 
+    },
+    ...
+    ]
+
 
 ###Thunder Format for Binary Registered Files
 
