@@ -46,45 +46,41 @@ Each binary file contains a vector of uint16 numbers of length corresponding to 
 
 Additionally inside “registered_im” should be a specification file (could be a json file) with:
 
-'''
-{
-“dims”: [512,512,4],
-“dtype”: “uint16"
-}
-'''
+    {
+    “dims”: [512,512,4],
+    “dtype”: “uint16"
+    }
 
 It would be great to have an option to save out the motion registered data in this format. Probably also good to save out the x,y shifts in a separate format (in the case of global cross corr), and have the opportunity to either save or not save the raw unaligned data too. If not saving out the unaligned data it would be good to have padded the images to make sure that with the values of the shifts one can recover the raw data. It would also be nice to be able to save out the raw data in this format instead of as tiff stacks too. This will make integration with Thunder’s streaming system easiest.
 
-'''
+    im_stack; % these are images basically as you get them from one of the raw scanimage tiff stacks after     
+    load_image
 
-im_stack; % these are images basically as you get them from one of the raw scanimage tiff stacks after load_image
+    num_planes = 4;
+    num_vols = size(im_stack,3)/num_planes;
 
-num_planes = 4;
-num_vols = size(im_stack,3)/num_planes;
+    prev_frame_num = 0; % for first trial, accumulate across trials
 
-prev_frame_num = 0; % for first trial, accumulate across trials
+    % create new folder for images from this trial
+    new_dir = fullfile(data_dir,'registered_im',['images' sprintf('%03d’,trial_num)]);
+    if exist(new_dir) ~=7
+       mkdir(new_dir)
+    end
 
-% create new folder for images from this trial
-new_dir = fullfile(data_dir,'registered_im',['images' sprintf('%03d’,trial_num)]);
-if exist(new_dir) ~=7
-mkdir(new_dir)
-end
+    % save image
+    for ij = 1: num_vols
+        im_tmp = im_stack(:,:,1+(ij-1)* num_planes:ij* num_planes);
+        im_tmp = im_tmp(:);
+        frame_num = ij + prev_frame_num;
+        file_name = ['images_' sprintf('%06d',frame_num)];
+        registered_file_name = fullfile(new_dir,[file_name '.bin']);
+        fid = fopen(registered_file_name,'w');
+        fwrite(fid,im_tmp,'uint16');
+        fclose(fid);
+    end
 
-% save image
-for ij = 1: num_vols
-im_tmp = im_stack(:,:,1+(ij-1)* num_planes:ij* num_planes);
-im_tmp = im_tmp(:);
-frame_num = ij + prev_frame_num;
-file_name = ['images_' sprintf('%06d',frame_num)];
-registered_file_name = fullfile(new_dir,[file_name '.bin']);
-fid = fopen(registered_file_name,'w');
-fwrite(fid,im_tmp,'uint16');
-fclose(fid);
-End
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-'''
 ###Motion Correction Methods:
 
-The two I think most referenced ones are Dombeck et al. 2007 which implements an hidden markov model scheme, and the Greenberg and Kerr 2009 which does gradient descent.
+Dombeck et al. 2007 which implements an hidden markov model scheme, and the Greenberg and Kerr 2009 which does gradient descent.
 
 Both are line-by-line registration.
