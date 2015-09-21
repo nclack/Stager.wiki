@@ -1,3 +1,7 @@
+### Devlog
+
+[2015 Aug 31]
+
 ###Goals:
 
 An analysis interface for SI. 
