@@ -1,6 +1,26 @@
-### Devlog
+# Notes
+
+## Dependencies
+
+### Software
+
+Since this project is still under development the dependencies are somewhat fluid.
+There are some uncertainties here too.
+
+ * Matlab 2015b   
+ * Matlab - Image processing toolbox
+ * National instruments DAQMX drivers (>14?)
+
+
+
+### Hardware
+
+
+## Devlog
 
 [[2015 Aug 31]]
+
+## Arunesh's notes
 
 ###Goals:
 
