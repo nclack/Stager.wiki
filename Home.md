@@ -11,10 +11,9 @@ There are some uncertainties here too.
  * Matlab - Image processing toolbox
  * National instruments DAQMX drivers (>14?)
 
-
-
 ### Hardware
 
+Almost any National instruments DAQ will do.
 
 ## Devlog
 
